@@ -1,0 +1,13 @@
+# Share this file between the simulator and policy. execute = commands per replan.
+# text_device is used only by W-WAM. Keep T5 in bfloat16 on CPU or CUDA.
+benchmark: franka
+datasets:
+- franka
+horizon: 32
+execute: 16
+denoise_steps: 10
+noise_seed: 42
+t5_dtype: bfloat16
+text_device: auto
+text_cache: disabled  # per_prompt reuses text between requests. Disable for latency.
+expected_trials: null

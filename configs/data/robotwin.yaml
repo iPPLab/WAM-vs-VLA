@@ -1,0 +1,63 @@
+# One directory per selected dataset. Shapes are height then width. Preparation writes local checksums.
+# action_shift indexes transition rows. padding_action_zero_dims lists zero-based coordinates.
+action_semantics: absolute_qpos
+action_shift: 1
+cache_mib: 512
+camera_roles:
+- head
+- left_wrist
+- right_wrist
+episode_split:
+  seed: 42
+  validation_fraction: 0.01
+expected_task_count: 50
+format: robotwin_twp3
+sampling: full_window_shuffle
+tasks: null
+epoch_tail: masked_no_io
+expected_windows: 6013555
+state_dim: 14
+action_dim: 14
+w-wam:
+  image_preprocessing:
+    augmentation: false
+    deployment: pil_bilinear
+    height: 384
+    training: float_bilinear_antialias
+    width: 320
+  observation_offsets:
+  - 0
+  - 4
+  - 8
+  - 12
+  - 16
+  - 20
+  - 24
+  - 28
+  - 32
+  text_mode: seen0_sidetable
+q-vla:
+  image_preprocessing:
+    augmentation:
+      brightness: 0.3
+      contrast: 0.4
+      crop_fraction: 0.95
+      enabled: false
+      geometry_roles:
+      - head
+      rotation_degrees: 5.0
+      saturation: 0.5
+    height: 384
+    layout: robotwin_canvas
+    max_non_image_tokens: 128
+    resize_mode: resize_bilinear
+    width: 320
+  max_patches: 480
+  max_tokens: 256
+
+validation:
+  enabled: true
+  every: 500
+  samples_per_task: 64
+# Historical RoboTwin statistics include all trajectories. Use train to fit on the training split only.
+normalization_scope: all

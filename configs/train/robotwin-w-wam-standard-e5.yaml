@@ -1,0 +1,9 @@
+family: w-wam
+dataset: robotwin
+policy:
+  conditioning_dtype: float32
+train:
+  epochs: 5
+  steps: 29365
+  global_batch: 1024
+  micro_batch: 1024

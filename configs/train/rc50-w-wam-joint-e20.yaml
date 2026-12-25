@@ -1,0 +1,7 @@
+family: w-wam
+dataset: rc50
+policy:
+  joint: true
+train:
+  epochs: 20
+  steps: 48620

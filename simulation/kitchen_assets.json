@@ -1,0 +1,30 @@
+{
+  "source_repository": "Tej3/robocasa-v02-kitchen-assets",
+  "source_revision": "6710dc77871f283c94a06cf097be157c41bfe3e3",
+  "archives": [
+    {
+      "filename": "objaverse.zip",
+      "source_path": "archives/objaverse.zip",
+      "archive_bytes": 2115607481,
+      "archive_sha256": "519f989588c7e67f818ee823e1abeb7e08a34d9ec4977395a712dc8ce80c284c",
+      "runtime_file_count": 33199,
+      "runtime_payload_bytes": 6262437193
+    },
+    {
+      "filename": "fixtures.zip",
+      "source_path": "archives/fixtures.zip",
+      "archive_bytes": 472441720,
+      "archive_sha256": "27905b494e7bf12826a8d67c167c73d95eade467841f5d2ddbdd87efc15b4c5a",
+      "runtime_file_count": 782,
+      "runtime_payload_bytes": 1057828433
+    },
+    {
+      "filename": "textures.zip",
+      "source_path": "archives/textures.zip",
+      "archive_bytes": 538397915,
+      "archive_sha256": "d36bf23cec4ce33c83eb59dfd34faeb13d8f45f9844866a654569659fc9be23d",
+      "runtime_file_count": 219,
+      "runtime_payload_bytes": 539989791
+    }
+  ]
+}

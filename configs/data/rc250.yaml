@@ -1,0 +1,88 @@
+# One directory per selected dataset. Shapes are height then width. Preparation writes local checksums.
+# action_shift indexes transition rows. padding_action_zero_dims lists zero-based coordinates.
+format: rpl_twp4
+action_semantics: delta_eef
+action_shift: 0
+camera_roles:
+- wrist
+- left
+- right
+cache_mib: 512
+tasks: null
+expected_task_count: 24
+sampling: full_window_shuffle
+episode_split:
+  validation_fraction: 0.01
+  stratify_by:
+  - task_key
+  seed: 42
+normalization_mode: z-score
+require_train_only_statistics: true
+row_layout: aligned_transition
+color_order: rgb
+padding_action_zero_dims:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+epoch_tail: masked_no_io
+episode_order: manifest
+fps: 20
+expected_windows: 1678212
+state_dim: 9
+action_dim: 7
+w-wam:
+  image_preprocessing:
+    training: float_bilinear_antialias
+    deployment: pil_bilinear
+    height: 352
+    width: 352
+    augmentation: false
+    layout: robocasa
+    camera_height: 176
+    camera_width: 176
+  observation_offsets:
+  - 0
+  - 4
+  - 8
+  - 12
+  - 16
+  - 20
+  - 24
+  - 28
+  - 32
+  text_mode: task_sidetable
+q-vla:
+  image_preprocessing:
+    augmentation:
+      brightness: 0.3
+      contrast: 0.4
+      crop_fraction: 0.95
+      enabled: false
+      geometry_roles: []
+      rotation_degrees: 5.0
+      saturation: 0.5
+    camera_height: 176
+    camera_width: 176
+    height: 352
+    layout: robocasa
+    max_non_image_tokens: 128
+    normalization: symmetric_rgb
+    resize_backend: bilinear_aa
+    resize_mode: float_bilinear_antialias
+    width: 352
+  max_patches: 484
+  max_tokens: 256
+  text_input: episode_instruction
+
+# Generated trajectories per human task. All human demonstrations are retained.
+mix:
+  source: mimicgen
+  seed: 42
+  quota: 200
+validation:
+  enabled: true
+  every: 1000
+  full_dataset: true

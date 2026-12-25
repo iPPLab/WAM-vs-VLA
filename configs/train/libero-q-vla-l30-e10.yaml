@@ -1,0 +1,7 @@
+family: q-vla
+dataset: libero
+policy:
+  start_layer: 6
+train:
+  epochs: 10
+  steps: 21700

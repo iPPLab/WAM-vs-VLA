@@ -1,0 +1,7 @@
+family: w-wam
+dataset: plus24
+policy:
+  video_loss: 0.0
+train:
+  epochs: 10
+  steps: 34270

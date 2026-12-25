@@ -1,0 +1,7 @@
+family: w-wam
+dataset: franka
+policy: {}
+train:
+  epochs: null
+  steps: 30000
+  peak_lr: 2.5e-05

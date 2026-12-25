@@ -1,0 +1,17 @@
+# Shared dimensions. To change one run, override fields under expert in train.yaml.
+# hidden_dim is the residual width. The attention width is num_heads * attn_head_dim.
+# Wan matches the video layer count and heads. Qwen matches the head width and groups KV heads.
+# freq_dim controls diffusion time features, independently of rotary positions.
+# Independent weights per policy. Widths are in channels. head affects only the final action projection.
+attn_head_dim: 128
+eps: 1.0e-06
+ffn_dim: 4096
+freq_dim: 256
+hidden_dim: 1024
+num_heads: 24
+num_layers: 30
+text_dim: 4096
+seed: 0
+head:
+  weight_scale: 0.1
+  zero_bias: true

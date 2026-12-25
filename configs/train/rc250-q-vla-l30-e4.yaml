@@ -1,0 +1,7 @@
+family: q-vla
+dataset: rc250
+policy:
+  start_layer: 6
+train:
+  epochs: 4
+  steps: 52448

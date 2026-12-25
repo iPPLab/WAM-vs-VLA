@@ -1,0 +1,81 @@
+# One directory per selected dataset. Shapes are height then width. Preparation writes local checksums.
+# action_shift indexes transition rows. padding_action_zero_dims lists zero-based coordinates.
+action_semantics: delta_eef
+action_shift: 0
+cache_mib: 512
+camera_roles:
+- main
+- wrist
+color_order: rgb
+episode_order: manifest
+episode_split:
+  seed: 42
+  validation_fraction: 0.0
+epoch_tail: masked_no_io
+expected_task_count: 40
+format: rpl_twp4
+normalization_mode: min/max
+padding_action_zero_dims:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+row_layout: lerobot_transition
+sampling: full_window_shuffle
+tasks: null
+expected_windows: 358505
+state_dim: 8
+action_dim: 7
+w-wam:
+  image_preprocessing:
+    augmentation: false
+    camera_height: 224
+    camera_width: 224
+    deployment: pil_bilinear
+    height: 224
+    layout: horizontal
+    training: float_bilinear_antialias
+    width: 448
+  observation_offsets:
+  - 0
+  - 4
+  - 8
+  - 12
+  - 16
+  - 20
+  - 24
+  - 28
+  - 32
+  text_mode: task_sidetable
+q-vla:
+  image_preprocessing:
+    augmentation:
+      brightness: 0.3
+      contrast: 0.4
+      crop_fraction: 0.95
+      enabled: false
+      geometry_roles: []
+      rotation_degrees: 5.0
+      saturation: 0.5
+    camera_height: 224
+    camera_width: 224
+    height: 224
+    layout: horizontal
+    max_non_image_tokens: 128
+    normalization: symmetric_rgb
+    resize_backend: torch_float32
+    resize_mode: float_bilinear_antialias
+    width: 448
+  max_patches: 392
+  max_tokens: 256
+  text_input: episode_instruction
+
+# Quota per task and category, applied before the episode split.
+mix:
+  source: libero_plus
+  seed: 42
+  categories: [env, camera_pose, sensor_noise]
+  quota: 4
+normalization_scope: base

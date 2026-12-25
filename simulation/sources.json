@@ -1,0 +1,34 @@
+{
+  "LIBERO": {
+    "upstream": "https://github.com/Lifelong-Robot-Learning/LIBERO.git",
+    "commit": "8f1084e3132a39270c3a13ebe37270a43ece2a01"
+  },
+  "LIBERO-PRO": {
+    "upstream": "https://github.com/Zxy-MLlab/LIBERO-PRO.git",
+    "commit": "13613f0cc90e3869b157d34f7a88e7d6041cd423"
+  },
+  "LIBERO-plus": {
+    "upstream": "https://github.com/sylvestf/LIBERO-plus.git",
+    "commit": "4976dc30028e805ff8094b55501d532c48fec182"
+  },
+  "RoboTwin": {
+    "upstream": "https://github.com/RoboTwin-Platform/RoboTwin.git",
+    "commit": "bf44be51cf5717a5595ce59447f2cf5263d2aa95"
+  },
+  "curobo": {
+    "upstream": "https://github.com/NVlabs/curobo.git",
+    "commit": "d64c4b005459db10c5dd867d8b30a87d5bda9bdb"
+  },
+  "RoboCasa": {
+    "upstream": "https://github.com/moojink/robocasa-cosmos-policy",
+    "commit": "edd9a328b3ec98050f42d194c1419307a79c4d87"
+  },
+  "LIBERO-PRO-data": {
+    "upstream": "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro",
+    "commit": "c86fc3b8293185a6f373677018ff3e37f8391602"
+  },
+  "DreamFree": {
+    "upstream": "https://github.com/harryjo97/dreamfree.git",
+    "commit": "5c6d41e7fdddd5bf4a349ac17ea950d7a97c27f8"
+  }
+}

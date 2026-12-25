@@ -1,0 +1,92 @@
+# Share this file between the simulator and policy. execute = commands per replan.
+# text_device is used only by W-WAM. Keep T5 in bfloat16 on CPU or CUDA.
+benchmark: robocasa
+datasets:
+- rc50
+- rc100
+- rc200
+- rc250
+horizon: 32
+execute: 16
+denoise_steps: 10
+noise_seed: 42
+t5_dtype: bfloat16
+text_device: auto
+text_cache: disabled  # per_prompt reuses text between requests. Disable for latency.
+expected_trials: 1200
+seed: 195
+wait: 10
+tasks:
+- PnPCounterToCab
+- PnPCabToCounter
+- PnPCounterToSink
+- PnPSinkToCounter
+- PnPCounterToMicrowave
+- PnPMicrowaveToCounter
+- PnPCounterToStove
+- PnPStoveToCounter
+- OpenSingleDoor
+- CloseSingleDoor
+- OpenDoubleDoor
+- CloseDoubleDoor
+- OpenDrawer
+- CloseDrawer
+- TurnOnStove
+- TurnOffStove
+- TurnOnSinkFaucet
+- TurnOffSinkFaucet
+- TurnSinkSpout
+- CoffeeSetupMug
+- CoffeeServeMug
+- CoffeePressButton
+- TurnOnMicrowave
+- TurnOffMicrowave
+layout_style_pairs:
+- - 1
+  - 1
+- - 2
+  - 2
+- - 4
+  - 4
+- - 6
+  - 9
+- - 7
+  - 10
+trials_per_style: 10
+seen_styles: 3
+obj_instance_split: B
+controller_sha256: e9f82ebf59e656845a77cb73b997059a9880b5403e4e59827025c506396e0357
+reference_helper_sha256: 27589e496a3dec4358c66d16bacb3734cbc7503c5204a1801c0051bcd0e98e7f
+controller:
+  type: OSC_POSE
+  input_max: 1
+  input_min: -1
+  output_max:
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.5
+  - 0.5
+  - 0.5
+  output_min:
+  - -0.05
+  - -0.05
+  - -0.05
+  - -0.5
+  - -0.5
+  - -0.5
+  kp: 150
+  damping_ratio: 1
+  impedance_mode: fixed
+  kp_limits:
+  - 0
+  - 300
+  damping_ratio_limits:
+  - 0
+  - 10
+  position_limits: null
+  orientation_limits: null
+  uncouple_pos_ori: true
+  control_delta: true
+  interpolation: null
+  ramp_ratio: 0.2

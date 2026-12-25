@@ -1,0 +1,8 @@
+family: q-vla
+dataset: franka
+policy:
+  start_layer: 3
+train:
+  epochs: null
+  steps: 30000
+  peak_lr: 2.5e-05

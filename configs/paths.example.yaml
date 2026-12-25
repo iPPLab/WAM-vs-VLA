@@ -1,0 +1,13 @@
+# All relative paths start at this file's directory. Copy to local/paths.yaml.
+# prepare creates data_root/<dataset>/ with dataset.yaml, training_data/,
+# normalization.json and epoch_orders.json. W-WAM creates text/ on first use.
+data_root: ../assets/data
+output: ../runs
+# Native Wan video *.safetensors only. Keep VAE and text weights separate.
+wan: ../weights/wan/video
+# Wan VAE in native .pth or .safetensors format.
+vae: ../weights/wan/Wan2.2_VAE.safetensors
+# UMT5 tokenizer/ and text_encoder/ (one native file or HF shards).
+umt5: ../weights/wan
+# Qwen3-VL-8B-Instruct training snapshot. Released Q-VLA policies use shared/qwen/.
+qwen: ../weights/qwen

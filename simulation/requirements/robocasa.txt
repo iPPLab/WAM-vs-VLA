@@ -1,0 +1,16 @@
+# Use the RoboCasa checkout specified in simulation/sources.json.
+numpy==1.26.4
+numba==0.61.2
+mujoco==3.2.6
+robosuite==1.5.1
+scipy==1.15.3
+Pillow==12.0.0
+opencv-python==4.11.0.86
+PyYAML==6.0.3
+h5py==3.12.1
+lxml==6.0.2
+tqdm==4.67.1
+termcolor==3.1.0
+imageio==2.37.0
+imageio-ffmpeg==0.6.0
+pygame==2.6.1

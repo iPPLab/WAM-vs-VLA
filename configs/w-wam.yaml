@@ -1,0 +1,31 @@
+# Wan2.2 TI2V. Train and inference shifts use the same time convention.
+architecture:
+  video:
+    action_conditioned: false
+    action_group_causal_mask_mode: group_diagonal
+    attn_head_dim: 128
+    eps: 1.0e-06
+    ffn_dim: 14336
+    freq_dim: 256
+    fuse_vae_embedding_in_latents: true
+    has_image_input: false
+    hidden_dim: 3072
+    in_dim: 48
+    num_heads: 24
+    num_layers: 30
+    out_dim: 48
+    patch_size:
+    - 1
+    - 2
+    - 2
+    require_clip_embedding: false
+    require_vae_embedding: false
+    seperated_timestep: true
+    text_dim: 4096
+    video_attention_mask_mode: first_frame_causal
+scheduler:
+  action_infer_shift: 5.0
+  action_train_shift: 5.0
+  video_infer_shift: 5.0
+  video_train_shift: 5.0
+tokenizer_max_len: 128

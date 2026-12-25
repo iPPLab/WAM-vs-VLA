@@ -1,0 +1,27 @@
+# Share this file between the simulator and policy. execute = commands per replan.
+# text_device is used only by W-WAM. Keep T5 in bfloat16 on CPU or CUDA.
+benchmark: libero
+datasets:
+- libero
+- plus12
+- plus24
+- plus51
+horizon: 32
+execute: 10
+denoise_steps: 10
+noise_seed: 42
+t5_dtype: bfloat16
+text_device: auto
+text_cache: disabled  # per_prompt reuses text between requests. Disable for latency.
+expected_trials: 2000
+seed: 42
+wait: 30
+trials: 50
+render_size: 256
+limits:
+  libero_spatial: 400
+  libero_goal: 400
+  libero_object: 400
+  libero_10: 700
+perturbations:
+- ''

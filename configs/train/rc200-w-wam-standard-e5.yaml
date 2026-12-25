@@ -1,0 +1,6 @@
+family: w-wam
+dataset: rc200
+policy: {}
+train:
+  epochs: 5
+  steps: 52220

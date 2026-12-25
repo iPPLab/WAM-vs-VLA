@@ -1,0 +1,68 @@
+# Each recipe overrides these values by section. Nested mappings override individual fields.
+# steps counts optimizer updates. epochs: null uses a fixed step budget.
+# micro_batch spans all devices. Accumulation steps = global_batch / micro_batch.
+# warmup_ratio is a fraction of steps. save_every counts updates between BF16 exports.
+# workers sets the per-process decoding thread count.
+train:
+  seed: 42
+  epochs: 10
+  steps: 21700
+  global_batch: 128
+  micro_batch: 128
+  compute_dtype: bfloat16
+  horizon: 32
+  peak_lr: 0.0001
+  end_lr: 1.0e-06
+  warmup_ratio: 0.05
+  beta1: 0.9
+  beta2: 0.95
+  eps: 1.0e-08
+  weight_decay: 0.01
+  clip: 1.0
+  workers: 4
+  save_every: 2000
+  save_epochs: true
+
+# joint enables future-video attention in both training and inference.
+# video_loss is the coefficient of video flow matching. Action loss has coefficient 1.
+# cross_attention gives the action branch direct access to the text and state tokens.
+# initialization accepts pretrained_random_action or pretrained_interpolated_action.
+w-wam:
+  scan_layers: true
+  remat_policy: full
+  joint: false
+  video_loss: 1.0
+  cross_attention: false
+  initialization: pretrained_random_action
+  conditioning_dtype: compute
+
+# start_layer is zero-based. The expert connects to 30 consecutive Qwen layers.
+# remat_modules controls gradient recomputation. Padding attention and loss masking are separate.
+q-vla:
+  remat_modules:
+  - vision
+  - text
+  - action
+  action_padding_attention: true
+  timestep_sampling:
+    distribution: flow_shift
+    alpha: 1.5
+    beta: 1.0
+    min_time: 0.001
+    max_time: 1.0
+  timestep_loss_weighting: flow_match
+  loss_reduction: equal_windows
+  start_layer: 3
+
+# Held-out trajectory loss. Each dataset chooses its panel and cadence.
+# A recipe may override these fields under validation without changing the split.
+validation:
+  enabled: false
+  on_start: true
+  every: 500
+  batch_size: 128
+  full_dataset: false
+  samples_per_task: 64
+  aggregation: task_mean
+  seed: 20261011
+  rng_seed: 20261023

@@ -1,0 +1,79 @@
+# One directory per selected dataset. Shapes are height then width. Preparation writes local checksums.
+# action_shift indexes transition rows. padding_action_zero_dims lists zero-based coordinates.
+format: rpl_twp4
+action_semantics: absolute_qpos
+action_shift: 0
+camera_roles:
+- main
+- wrist
+cache_mib: 512
+tasks: null
+expected_task_count: 4
+sampling: full_window_shuffle
+episode_split:
+  validation_fraction: 0.01
+  seed: 42
+  stratify_by:
+  - task_key
+normalization_mode: z-score
+row_layout: lerobot_transition
+color_order: rgb
+padding_action_zero_dims: []
+epoch_tail: masked_no_io
+episode_order: episode_index
+fps: 30
+action_semantics_version: absolute_qpos_binary_gripper_v1
+state_semantics: measured_joint_positions_plus_gripper_width_m
+gripper_convention: action_0_open_1_grasp_state_width_m
+require_train_only_statistics: true
+expected_windows: null
+state_dim: 8
+action_dim: 8
+w-wam:
+  image_preprocessing:
+    training: float_bilinear_antialias
+    deployment: pil_bilinear
+    height: 224
+    width: 448
+    augmentation: false
+    layout: horizontal
+    camera_height: 224
+    camera_width: 224
+  observation_offsets:
+  - 0
+  - 4
+  - 8
+  - 12
+  - 16
+  - 20
+  - 24
+  - 28
+  - 32
+  text_mode: task_sidetable
+q-vla:
+  image_preprocessing:
+    layout: horizontal
+    height: 224
+    width: 448
+    camera_height: 224
+    camera_width: 224
+    max_non_image_tokens: 128
+    resize_mode: float_bilinear_antialias
+    resize_backend: torch_float32
+    normalization: symmetric_rgb
+    augmentation:
+      enabled: false
+      geometry_roles: []
+      crop_fraction: 0.95
+      rotation_degrees: 5.0
+      brightness: 0.3
+      contrast: 0.4
+      saturation: 0.5
+  text_input: episode_instruction
+  max_tokens: 256
+  max_patches: 392
+
+validation:
+  enabled: true
+  every: 500
+  samples_per_task: 64

@@ -1,0 +1,7 @@
+family: q-vla
+dataset: plus24
+policy:
+  start_layer: 3
+train:
+  epochs: 10
+  steps: 34270

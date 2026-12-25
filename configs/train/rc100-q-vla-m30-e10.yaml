@@ -1,0 +1,7 @@
+family: q-vla
+dataset: rc100
+policy:
+  start_layer: 3
+train:
+  epochs: 10
+  steps: 50850

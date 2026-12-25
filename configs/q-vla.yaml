@@ -1,0 +1,39 @@
+# Qwen3-VL. The layer window is zero-based in each training recipe.
+architecture:
+  action_precision: matched_jax
+  action_rope: qwen_aligned
+  flow_shift: 5.0
+  gradient_checkpointing: true
+  image_token_id: 151655
+  model_id: Qwen/Qwen3-VL-8B-Instruct
+  prefix_attention: bidirectional
+  text:
+    head_dim: 128
+    hidden_size: 4096
+    intermediate_size: 12288
+    mrope_section:
+    - 24
+    - 20
+    - 20
+    num_attention_heads: 32
+    num_hidden_layers: 36
+    num_key_value_heads: 8
+    rms_norm_eps: 1.0e-06
+    rope_theta: 5000000.0
+    vocab_size: 151936
+  text_conditioning: none
+  timestep_scale: 1000.0
+  vision:
+    deepstack_visual_indexes:
+    - 8
+    - 16
+    - 24
+    depth: 27
+    hidden_size: 1152
+    in_channels: 3
+    intermediate_size: 4304
+    num_heads: 16
+    num_position_embeddings: 2304
+    patch_size: 16
+    spatial_merge_size: 2
+    temporal_patch_size: 2
